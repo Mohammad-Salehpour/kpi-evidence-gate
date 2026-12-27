@@ -27,6 +27,11 @@ dependencies = ["openpyxl>=3.1", "PyYAML>=6", "jdatetime>=5", "simplejson>=3.19"
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff==0.17.8"]
 
+[project.urls]
+Homepage = "https://github.com/Mohammad-Salehpour/kpi-evidence-gate"
+Repository = "https://github.com/Mohammad-Salehpour/kpi-evidence-gate"
+Issues = "https://github.com/Mohammad-Salehpour/kpi-evidence-gate/issues"
+
 [project.scripts]
 kpi-gate = "kpi_gate.cli:main"
 
