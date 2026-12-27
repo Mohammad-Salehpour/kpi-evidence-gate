@@ -88,7 +88,7 @@ Every declared column must exist. Required controls blank cells. Types are integ
 
 Each JSON file has an evidence object and a command-specific result. Evidence records the command, tool version, UTC generation time, paths, sizes, SHA-256 hashes, selected sheets, header mappings, normalization policy, findings and status. Check includes the contract digest and version. Reconciliation adds keys, calculation settings, totals, difference and status counts. Preserve the corresponding files and contract alongside the report to reproduce the calculation. Hashes identify bytes and do not authenticate the publisher.
 
-HTML is self-contained and script-free. Sensitive header matches suppress extrema and totals, exclude key suggestions, mask key labels and prevent sensitive reconciliation metrics. No cell samples are exported. **Review headers and paths before sharing.** Name rules can miss sensitive columns. Reports expose metadata, aggregate counts, contract metric descriptions and non-sensitive group values. See [Security](SECURITY.md).
+HTML is self-contained and script-free. Sensitive header matches and strong identifier-shaped values (phone, email, IBAN, card, token and leading-zero ten-digit IDs) suppress extrema and totals, exclude key suggestions, mask key labels and prevent sensitive reconciliation metrics. Declare domain-specific columns with repeatable `--sensitive-column NAME` or `sensitive: true` in a contract. No cell samples are exported. **Review headers and paths before sharing.** Automatic rules can still miss sensitive columns. Reports expose metadata, aggregate counts, contract metric descriptions and non-sensitive group values. See [Security](SECURITY.md).
 
 ## Scope and limitations
 
