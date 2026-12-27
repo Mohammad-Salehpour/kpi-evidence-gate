@@ -1,0 +1,107 @@
+{
+  "evidence": {
+    "tool": "kpi-gate",
+    "tool_version": "0.1.0",
+    "command": "check",
+    "generated_at": "2026-12-25T10:23:12.475104+00:00",
+    "contract": {
+      "path": "examples/contract.yaml",
+      "sha256": "53be6b3c357f6d5794bf5d35f1a99fcdedf7b17fb1261c2fdf42f803a18d0c3b",
+      "version": 1
+    },
+    "findings": [
+      {
+        "code": "sensitive_column",
+        "location": "examples/messy_sales.xlsx [sales] column 4 (کد ملی)",
+        "expected": "restricted output",
+        "observed": "name matches privacy rule",
+        "remediation": "Review access before sharing.",
+        "severity": "warning"
+      },
+      {
+        "code": "duplicate_key",
+        "location": "examples/messy_sales.xlsx [sales] / تاریخ, منطقه",
+        "expected": "unique key",
+        "observed": {
+          "occurrences": 1
+        },
+        "remediation": "Resolve duplicate records at source.",
+        "severity": "error"
+      },
+      {
+        "code": "missing_required",
+        "location": "examples/messy_sales.xlsx [sales] / مبلغ فروش",
+        "expected": "nonblank",
+        "observed": {
+          "occurrences": 1
+        },
+        "remediation": "Supply required values.",
+        "severity": "error"
+      },
+      {
+        "code": "out_of_range",
+        "location": "examples/messy_sales.xlsx [sales] / مبلغ فروش",
+        "expected": "within contract bounds",
+        "observed": {
+          "occurrences": 1
+        },
+        "remediation": "Review min and max at source.",
+        "severity": "error"
+      },
+      {
+        "code": "invalid_metric",
+        "location": "examples/messy_sales.xlsx [sales] / مبلغ فروش",
+        "expected": "revenue_total",
+        "observed": {
+          "occurrences": 1
+        },
+        "remediation": "Supply complete valid metric values.",
+        "severity": "error"
+      }
+    ],
+    "normalization": "v1 · Headers ignore whitespace, ZWNJ and case and fold Arabic yeh/kaf. Keys translate digits and canonicalize dates. Jalali years 1200–1599 convert to Gregorian. Grouped commas, decimal points, decimal commas, Arabic separators, percentages and parentheses are parsed. Empty rows skipped. XLSX uses cached values.",
+    "inputs": [
+      {
+        "path": "examples/messy_sales.xlsx",
+        "sha256": "9e3fb4813b2e96940d2f195a101d207ce7be84d715448ea5913dc28f0995b854",
+        "size_bytes": 20578,
+        "sheet": "sales",
+        "header_row": 3,
+        "columns": [
+          {
+            "name": "تاریخ",
+            "normalized": "تاریخ"
+          },
+          {
+            "name": "منطقه",
+            "normalized": "منطقه"
+          },
+          {
+            "name": "مبلغ‌فروش",
+            "normalized": "مبلغفروش"
+          },
+          {
+            "name": "کد ملی",
+            "normalized": "کدملی"
+          }
+        ]
+      }
+    ],
+    "status": "fail"
+  },
+  "check": {
+    "row_count": 4,
+    "metrics": [
+      {
+        "name": "revenue_total",
+        "column": "مبلغ فروش",
+        "aggregation": "sum",
+        "definition": "Sum of recognized sales for the reporting period.",
+        "unit": "IRR",
+        "total": null,
+        "redacted": false,
+        "valid": false
+      }
+    ]
+  }
+}

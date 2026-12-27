@@ -1,0 +1,32 @@
+version: 1
+dataset:
+  name: messy_sales
+  owner: analytics
+columns:
+- name: تاریخ
+  type: date
+  required: true
+- name: منطقه
+  type: string
+  required: true
+  allowed_values:
+  - شمال
+  - جنوب
+  - غرب
+  - شرق
+- name: مبلغ فروش
+  type: decimal
+  required: true
+  min: 0
+- name: کد ملی
+  type: string
+  required: true
+keys:
+- - تاریخ
+  - منطقه
+metrics:
+- name: revenue_total
+  column: مبلغ فروش
+  aggregation: sum
+  definition: Sum of recognized sales for the reporting period.
+  unit: IRR

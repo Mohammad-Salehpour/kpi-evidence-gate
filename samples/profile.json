@@ -1,0 +1,110 @@
+{
+  "evidence": {
+    "tool": "kpi-gate",
+    "tool_version": "0.1.0",
+    "command": "profile",
+    "generated_at": "2026-12-25T10:23:11.498884+00:00",
+    "contract": null,
+    "findings": [
+      {
+        "code": "sensitive_column",
+        "location": "examples/messy_sales.xlsx [sales] column 4 (کد ملی)",
+        "expected": "restricted output",
+        "observed": "name matches privacy rule",
+        "remediation": "Review access before sharing.",
+        "severity": "warning"
+      }
+    ],
+    "normalization": "v1 · Headers ignore whitespace, ZWNJ and case and fold Arabic yeh/kaf. Keys translate digits and canonicalize dates. Jalali years 1200–1599 convert to Gregorian. Grouped commas, decimal points, decimal commas, Arabic separators, percentages and parentheses are parsed. Empty rows skipped. XLSX uses cached values.",
+    "inputs": [
+      {
+        "path": "examples/messy_sales.xlsx",
+        "sha256": "9e3fb4813b2e96940d2f195a101d207ce7be84d715448ea5913dc28f0995b854",
+        "size_bytes": 20578,
+        "sheet": "sales",
+        "header_row": 3,
+        "columns": [
+          {
+            "name": "تاریخ",
+            "normalized": "تاریخ"
+          },
+          {
+            "name": "منطقه",
+            "normalized": "منطقه"
+          },
+          {
+            "name": "مبلغ‌فروش",
+            "normalized": "مبلغفروش"
+          },
+          {
+            "name": "کد ملی",
+            "normalized": "کدملی"
+          }
+        ]
+      }
+    ],
+    "status": "warning"
+  },
+  "profile": {
+    "row_count": 4,
+    "column_count": 4,
+    "duplicate_row_count": 0,
+    "columns": [
+      {
+        "name": "تاریخ",
+        "normalized": "تاریخ",
+        "type": "date",
+        "observed_types": [
+          "date"
+        ],
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "distinct_count": 2,
+        "sensitive": false,
+        "min": "2024-03-20",
+        "max": "2024-03-21"
+      },
+      {
+        "name": "منطقه",
+        "normalized": "منطقه",
+        "type": "string",
+        "observed_types": [
+          "string"
+        ],
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "distinct_count": 3,
+        "sensitive": false
+      },
+      {
+        "name": "مبلغ‌فروش",
+        "normalized": "مبلغفروش",
+        "type": "integer",
+        "observed_types": [
+          "integer"
+        ],
+        "missing_count": 1,
+        "missing_percentage": 25.0,
+        "distinct_count": 3,
+        "sensitive": false,
+        "min": -50,
+        "max": 1200,
+        "sum": 1450,
+        "mean": 483.33333333333333333333333333333333333333333333333
+      },
+      {
+        "name": "کد ملی",
+        "normalized": "کدملی",
+        "type": "integer",
+        "observed_types": [
+          "integer"
+        ],
+        "missing_count": 0,
+        "missing_percentage": 0.0,
+        "distinct_count": 4,
+        "sensitive": true
+      }
+    ],
+    "candidate_keys": []
+  }
+}

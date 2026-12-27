@@ -1,0 +1,12 @@
+.venv*/
+.cache/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+/*.zip
+/*.json
+/*.html
+/*.yaml

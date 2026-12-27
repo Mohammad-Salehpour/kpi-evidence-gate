@@ -1,0 +1,129 @@
+{
+  "evidence": {
+    "tool": "kpi-gate",
+    "tool_version": "0.1.0",
+    "command": "reconcile",
+    "generated_at": "2026-12-25T10:23:13.482857+00:00",
+    "contract": null,
+    "findings": [
+      {
+        "code": "mismatch",
+        "location": "revenue by date, region",
+        "expected": "both sides within tolerance",
+        "observed": {
+          "groups": 2
+        },
+        "remediation": "Compare source rows for these groups.",
+        "severity": "error"
+      }
+    ],
+    "normalization": "v1 · Headers ignore whitespace, ZWNJ and case and fold Arabic yeh/kaf. Keys translate digits and canonicalize dates. Jalali years 1200–1599 convert to Gregorian. Grouped commas, decimal points, decimal commas, Arabic separators, percentages and parentheses are parsed. Empty rows skipped. XLSX uses cached values.",
+    "inputs": [
+      {
+        "path": "examples/source.csv",
+        "sha256": "889d7af335ca714d3d2a34ae4a8b73c4fe39d8e631cb6b77ce6d779e07c09b7c",
+        "size_bytes": 83,
+        "sheet": null,
+        "header_row": 1,
+        "columns": [
+          {
+            "name": "date",
+            "normalized": "date"
+          },
+          {
+            "name": "region",
+            "normalized": "region"
+          },
+          {
+            "name": "revenue",
+            "normalized": "revenue"
+          }
+        ]
+      },
+      {
+        "path": "examples/dashboard.csv",
+        "sha256": "d52169f82af37b29363a13ac3332c0a4d5a63bf70c369b5fa13322f23d06321d",
+        "size_bytes": 83,
+        "sheet": null,
+        "header_row": 1,
+        "columns": [
+          {
+            "name": "date",
+            "normalized": "date"
+          },
+          {
+            "name": "region",
+            "normalized": "region"
+          },
+          {
+            "name": "revenue",
+            "normalized": "revenue"
+          }
+        ]
+      }
+    ],
+    "reconciliation": {
+      "keys": [
+        "date",
+        "region"
+      ],
+      "metric": "revenue",
+      "aggregation": "sum",
+      "tolerance": 0.001,
+      "relative_tolerance": 0,
+      "left_total": 2250,
+      "right_total": 2250,
+      "difference": 0,
+      "total_status": "exact",
+      "status_counts": {
+        "exact": 1,
+        "within_tolerance": 0,
+        "mismatch": 2,
+        "missing_left": 0,
+        "missing_right": 0,
+        "invalid": 0
+      }
+    },
+    "status": "fail"
+  },
+  "reconcile": {
+    "total": {
+      "left": 2250,
+      "right": 2250,
+      "difference": 0,
+      "status": "exact"
+    },
+    "groups": [
+      {
+        "left": 1500,
+        "right": 1300,
+        "difference": -200,
+        "status": "mismatch",
+        "key": {
+          "date": "2024-03-20",
+          "region": "north"
+        }
+      },
+      {
+        "left": 500,
+        "right": 700,
+        "difference": 200,
+        "status": "mismatch",
+        "key": {
+          "date": "2024-03-20",
+          "region": "south"
+        }
+      },
+      {
+        "left": 250,
+        "right": 250,
+        "difference": 0,
+        "status": "exact",
+        "key": {
+          "date": "2024-03-21",
+          "region": "west"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "evidence": {
+    "tool": "kpi-gate",
+    "tool_version": "0.1.0",
+    "command": "diff",
+    "generated_at": "2026-12-25T10:23:13.174681+00:00",
+    "contract": null,
+    "findings": [],
+    "normalization": "v1 · Headers ignore whitespace, ZWNJ and case and fold Arabic yeh/kaf. Keys translate digits and canonicalize dates. Jalali years 1200–1599 convert to Gregorian. Grouped commas, decimal points, decimal commas, Arabic separators, percentages and parentheses are parsed. Empty rows skipped. XLSX uses cached values.",
+    "inputs": [
+      {
+        "path": "examples/source.csv",
+        "sha256": "889d7af335ca714d3d2a34ae4a8b73c4fe39d8e631cb6b77ce6d779e07c09b7c",
+        "size_bytes": 83,
+        "sheet": null,
+        "header_row": 1,
+        "columns": [
+          {
+            "name": "date",
+            "normalized": "date"
+          },
+          {
+            "name": "region",
+            "normalized": "region"
+          },
+          {
+            "name": "revenue",
+            "normalized": "revenue"
+          }
+        ]
+      },
+      {
+        "path": "examples/dashboard.csv",
+        "sha256": "d52169f82af37b29363a13ac3332c0a4d5a63bf70c369b5fa13322f23d06321d",
+        "size_bytes": 83,
+        "sheet": null,
+        "header_row": 1,
+        "columns": [
+          {
+            "name": "date",
+            "normalized": "date"
+          },
+          {
+            "name": "region",
+            "normalized": "region"
+          },
+          {
+            "name": "revenue",
+            "normalized": "revenue"
+          }
+        ]
+      }
+    ],
+    "status": "pass"
+  },
+  "diff": {
+    "added": [],
+    "removed": [],
+    "probable_renames": [],
+    "columns": [
+      {
+        "old_name": "date",
+        "new_name": "date",
+        "old_type": "date",
+        "new_type": "date",
+        "type_changed": false,
+        "missing_percentage": {
+          "old": 0.0,
+          "new": 0.0,
+          "delta": 0.0
+        }
+      },
+      {
+        "old_name": "region",
+        "new_name": "region",
+        "old_type": "string",
+        "new_type": "string",
+        "type_changed": false,
+        "missing_percentage": {
+          "old": 0.0,
+          "new": 0.0,
+          "delta": 0.0
+        }
+      },
+      {
+        "old_name": "revenue",
+        "new_name": "revenue",
+        "old_type": "integer",
+        "new_type": "integer",
+        "type_changed": false,
+        "missing_percentage": {
+          "old": 0.0,
+          "new": 0.0,
+          "delta": 0.0
+        },
+        "sum": {
+          "old": 2250,
+          "new": 2250,
+          "delta": 0
+        },
+        "mean": {
+          "old": 750,
+          "new": 750,
+          "delta": 0
+        }
+      }
+    ],
+    "row_count": {
+      "old": 3,
+      "new": 3,
+      "delta": 0
+    },
+    "duplicate_keys": {
+      "key": [
+        "date",
+        "region"
+      ],
+      "inferred": false,
+      "old": 0,
+      "new": 0,
+      "delta": 0
+    }
+  }
+}
