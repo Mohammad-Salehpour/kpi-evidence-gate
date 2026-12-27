@@ -1,6 +1,6 @@
 # Security and privacy
 
-Use the repository's private vulnerability reporting channel when enabled. A private maintainer address is pending. Until one is available, request a private contact without disclosing details publicly. Include versions, impact and a minimal synthetic reproduction through the private channel.
+Report vulnerabilities through the repository's GitHub private vulnerability reporting channel. Do not disclose security details in a public issue. Include the affected version, impact, and a minimal synthetic reproduction through the private channel.
 
 Never submit credentials, real records, raw production files or private paths. Work with trusted, bounded local files. The reader does not execute macros or recalculate formulas. Large compressed workbooks, high-cardinality data and large YAML documents can exhaust resources. Apply file and process limits when accepting files from others.
 

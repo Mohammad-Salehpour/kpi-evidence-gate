@@ -6,15 +6,15 @@ Two reports both show **2,250** in sales. One moves **200** from north to south.
 
 KPI Evidence Gate validates Excel and CSV files against a data contract, detects drift, reconciles grouped KPIs, and records the evidence behind each result.
 
-## Install from source
+## Install
 
-From the extracted repository in an activated Python 3.11+ virtual environment, run the following command.
+Install the CLI from PyPI in a Python 3.11+ environment:
 
 ```bash
-python -m pip install -e .
+python -m pip install kpi-gate
 ```
 
-Installation needs available dependencies from a package index or a local wheelhouse. Once installed, the CLI and tests run offline. See [Contributing](CONTRIBUTING.md) for development dependencies.
+To work from source, clone the repository and run `python -m pip install -e .` in an activated virtual environment. Once installed, the CLI and tests run offline. See [Contributing](CONTRIBUTING.md) for development dependencies.
 
 ## Two-minute demo
 
