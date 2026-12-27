@@ -10,3 +10,7 @@ dist/
 /*.json
 /*.html
 /*.yaml
+
+dist/
+build/
+*.egg-info/

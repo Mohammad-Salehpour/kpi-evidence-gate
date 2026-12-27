@@ -43,15 +43,15 @@ The workbook illustrates intake problems. The CSV pair is a separate, complete r
 ## CLI reference
 
 ```text
-kpi-gate profile INPUT [--sheet NAME] [--json FILE] [--html FILE]
+kpi-gate profile INPUT [--sheet NAME] [--sensitive-column NAME] [--json FILE] [--html FILE]
 kpi-gate contract init INPUT --out FILE [--sheet NAME]
-kpi-gate check INPUT --contract FILE [--sheet NAME] [--json FILE] [--html FILE]
+kpi-gate check INPUT --contract FILE [--sheet NAME] [--as-of DATE] [--sensitive-column NAME] [--json FILE] [--html FILE]
 kpi-gate diff OLD NEW [--key A,B] [--sheet NAME] [--json FILE] [--html FILE]
 kpi-gate reconcile LEFT RIGHT --key A,B --metric COL [--aggregation sum|mean|count]
     [--tolerance N] [--relative-tolerance N] [--sheet NAME] [--json FILE] [--html FILE]
 ```
 
-- Inputs can mix UTF-8 CSV (optional BOM, comma or semicolon) and XLSX. The sheet selection applies to every workbook in a command. By default each uses its first nonempty worksheet. The first populated row supplies headers.
+- Inputs can mix UTF-8 CSV (optional BOM, comma or semicolon) and XLSX. The sheet selection applies to every workbook in a command. By default each uses its first nonempty visible worksheet. The first populated row supplies headers.
 - Without output flags, read the terminal summary. Code **0** means pass or warnings, **1** means failed validation or reconciliation, and **2** means usage, contract or I/O error. On code 2 use stderr and disregard any previous report at that path.
 - Profile reports missing percentages on a 0–100 scale. Diff reports new minus old, including percentage-point changes. Schema changes are advisory. Probable renames stay in added and removed lists for review.
 - Reconciliation defaults to sum. Mean uses all underlying rows. Count counts populated metric cells. A blank metric fails the comparison in all modes. Signed differences are right minus left. A nonzero difference passes when its magnitude is at most the larger of the absolute tolerance and the relative fraction times the larger absolute operand. Both tolerances default to zero. Missing groups fail even if their values are zero. Comparable groups sort by absolute difference, then unpaired or invalid groups follow.
@@ -101,3 +101,7 @@ One table per run per input, cached formula results only, naive datetimes, heuri
 Explicit locale selection, independent left and right worksheet selectors, and versioned JSON schemas for downstream evidence review.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Apache-2.0](LICENSE)
+
+## Benchmark
+
+Run `python scripts/benchmark.py` after installation. It creates a synthetic 100,000 × 20 CSV and reports end-to-end profile/check wall time and peak child RSS on Unix. Publish only numbers measured on the stated machine and Python version.

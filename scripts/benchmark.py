@@ -1,6 +1,7 @@
 """Measure end-to-end CLI wall time, excluding fixture creation."""
 
 import csv
+import resource
 import subprocess
 import tempfile
 import time
@@ -43,7 +44,15 @@ def benchmark(root):
         subprocess.run(
             ["kpi-gate", cmd, path, *args, "--json", root / "result.json"], check=True
         )
-        print(cmd, round(time.perf_counter() - start, 3), "seconds", flush=True)
+        peak_mib = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
+        print(
+            cmd,
+            round(time.perf_counter() - start, 3),
+            "seconds",
+            round(peak_mib, 1),
+            "MiB peak child RSS",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
