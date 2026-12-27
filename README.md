@@ -84,6 +84,29 @@ metrics:
 
 Every declared column must exist. Required controls blank cells. Types are integer, decimal, boolean, date, datetime and string. Numeric and temporal bounds are inclusive. Quote string literals such as 'yes' in YAML. Review generated drafts for business meaning, units and acceptable categories. Add metric definitions and freshness rules explicitly.
 
+### Freshness and `--as-of` examples
+
+Save the contract above as `sales.yaml` with `freshness: {column: date, max_age_days: 7}` under `dataset`. `examples/source.csv` has a latest `date` of `2024-03-21`. Pass `--as-of` with a Gregorian or Jalali date to evaluate freshness reproducibly (without `--as-of`, today's date is used):
+
+```bash
+# Current: 2024-03-25 - 2024-03-21 = 4 days (<= 7) -> exit 0
+kpi-gate check examples/source.csv --contract sales.yaml --as-of 2024-03-25
+
+# Stale: 2024-04-05 - 2024-03-21 = 15 days (> 7) -> exit 1 (stale_data)
+kpi-gate check examples/source.csv --contract sales.yaml --as-of 2024-04-05
+
+# Future-dated: 2024-03-19 - 2024-03-21 = -2 days (< 0) -> exit 1 (future_data)
+kpi-gate check examples/source.csv --contract sales.yaml --as-of 2024-03-19
+```
+
+| Case | `--as-of` | `age_days` | Finding | Exit |
+|---|---|---:|---|---:|
+| Current | `2024-03-25` | 4 | *(none)* | 0 |
+| Stale | `2024-04-05` | 15 | `stale_data` | 1 |
+| Future-dated | `2024-03-19` | -2 | `future_data` | 1 |
+
+If the freshness column is marked sensitive (manually, in the contract, or by value/header detection), `age_days` is omitted from the JSON report.
+
 ## Evidence and privacy
 
 Each JSON file has an evidence object and a command-specific result. Evidence records the command, tool version, UTC generation time, paths, sizes, SHA-256 hashes, selected sheets, header mappings, normalization policy, findings and status. Check includes the contract digest and version. Reconciliation adds keys, calculation settings, totals, difference and status counts. Preserve the corresponding files and contract alongside the report to reproduce the calculation. Hashes identify bytes and do not authenticate the publisher.
