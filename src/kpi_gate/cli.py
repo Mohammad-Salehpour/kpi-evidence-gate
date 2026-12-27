@@ -9,7 +9,7 @@ import yaml
 
 from . import __version__, contract, report
 from .drift import diff
-from .normalize import header, parse_text
+from .normalize import TEMPORAL, header, parse, parse_text
 from .profile import profile
 from .readers import Usage, read
 from .reconcile import reconcile
@@ -64,6 +64,7 @@ def parser():
         q.add_argument("--sensitive-column", action="append", default=[])
         if name == "check":
             q.add_argument("--contract", required=True)
+            q.add_argument("--as-of")
         if name in ("diff", "reconcile"):
             q.add_argument("--key", type=keys, required=name == "reconcile")
         if name == "reconcile":
@@ -109,7 +110,13 @@ def run(a):
                 result = contract.draft(t, result)
         elif cmd == "check":
             spec, evidence["contract"] = contract.load(a.contract)
-            result = contract.check(t, spec, findings, now.date())
+            as_of = now.date()
+            if a.as_of:
+                typ, parsed = parse(a.as_of)
+                if typ not in TEMPORAL:
+                    raise Usage("--as-of: supply a Jalali or Gregorian date")
+                as_of = parsed.date() if hasattr(parsed, "date") else parsed
+            result = contract.check(t, spec, findings, as_of)
         elif cmd == "diff":
             result = diff(*tables, a.key, findings)
         else:

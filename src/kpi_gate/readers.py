@@ -1,6 +1,7 @@
 import csv
 import hashlib
 import warnings
+import zipfile
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
@@ -121,12 +122,63 @@ def read(path, sheet, findings):
                 if sheet and sheet not in book.sheetnames:
                     raise Usage(f"{path}: choose an existing sheet instead of {sheet!r}")
                 first = None
-                for ws in [book[sheet]] if sheet else book.worksheets:
+                sheets = (
+                    [book[sheet]]
+                    if sheet
+                    else [
+                        *[ws for ws in book.worksheets if ws.sheet_state == "visible"],
+                        *[ws for ws in book.worksheets if ws.sheet_state != "visible"],
+                    ]
+                )
+                for ws in sheets:
                     rows = enumerate(ws.values, 1)
                     first = start(rows)
                     if first:
                         meta["sheet"] = ws.title
+                        if ws.sheet_state != "visible":
+                            findings.append(
+                                finding(
+                                    "hidden_sheet",
+                                    f"{path} [{ws.title}]",
+                                    "visible sheet",
+                                    ws.sheet_state,
+                                    "Unhide the sheet or select a visible sheet explicitly.",
+                                    "warning",
+                                )
+                            )
                         break
+                if first:
+                    try:
+                        with zipfile.ZipFile(path) as archive:
+                            xml = b"".join(
+                                archive.read(name)
+                                for name in archive.namelist()
+                                if name.startswith("xl/worksheets/sheet")
+                            )
+                        if b"<f>" in xml or b"<f " in xml:
+                            findings.append(
+                                finding(
+                                    "formula_cells",
+                                    f"{path} [{meta['sheet']}]",
+                                    "cached values reviewed",
+                                    "formula cells present",
+                                    "Verify cached formula results are current before publishing.",
+                                    "warning",
+                                )
+                            )
+                        if b"<mergeCell" in xml:
+                            findings.append(
+                                finding(
+                                    "merged_cells",
+                                    f"{path} [{meta['sheet']}]",
+                                    "unmerged header and data cells",
+                                    "merged cells present",
+                                    "Review merged cells; only the top-left value is read.",
+                                    "warning",
+                                )
+                            )
+                    except (OSError, zipfile.BadZipFile):
+                        pass
             else:
                 raise Usage(f"{path}: choose a .csv or .xlsx file")
             if not first:

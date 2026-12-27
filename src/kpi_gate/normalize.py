@@ -136,7 +136,7 @@ def identity(v):
         return p.date().isoformat()
     if typ in TEMPORAL:
         return p.isoformat()
-    return str(v).translate(DIGITS) if isinstance(v, str) else str(p)
+    return header(str(v).translate(DIGITS)) if isinstance(v, str) else str(p)
 
 
 def compatible(expected, actual):
@@ -165,7 +165,7 @@ def sensitive_value(v):
     """
     if blank(v):
         return None
-    text = str(v).strip().translate(DIGITS)
+    text = str(v).strip().translate(DIGITS)[:4096]
     compact = re.sub(r"[\s\-()]+", "", text)
     if EMAIL.search(text):
         return "email-shaped value"

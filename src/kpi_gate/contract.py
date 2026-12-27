@@ -275,6 +275,13 @@ def check(table, c, findings, today):
             or fk in shape_sensitive
         ):
             result["freshness"]["age_days"] = age
+        if age is not None and age < 0:
+            issue(
+                "future_data",
+                fresh["column"],
+                "latest date not after as-of date",
+                "Correct future dates or the as-of date.",
+            )
         if age is None or age > fresh["max_age_days"]:
             issue(
                 "stale_data",
